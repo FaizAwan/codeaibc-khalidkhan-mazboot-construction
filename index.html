@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mazboot Construction</title><meta name="description" content="Ghar banane ka kharcha estimator"><style>
+:root{--bg:#e8e6e1;--ink:#191919;--card:#f7f5f0;--line:#c9c4b8;--acc:#111111;--acc2:#b45309;--chip:#fde68a;--onacc:#facc15--r:20px}*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:'Courier New',monospace;background:var(--bg);color:var(--ink);overflow-x:hidden;line-height:1.55}
+a{color:inherit;text-decoration:none}img,svg{max-width:100%}.wrap{width:min(1180px,92%);margin:auto}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--acc);color:var(--onacc,#fff);border:0;padding:.95rem 1.5rem;border-radius:999px;font-weight:800;cursor:pointer;font-size:1rem;min-height:52px;transition:.25s;box-shadow:0 12px 28px -10px var(--acc)}
+.btn:hover{transform:translateY(-3px) scale(1.02)}.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor;box-shadow:none}
+.chip{display:inline-block;padding:.4rem .9rem;border-radius:999px;background:var(--chip);font-weight:700;font-size:.85rem}
+.marquee{overflow:hidden;background:var(--acc);color:var(--onacc,#fff);padding:.7rem 0;font-weight:800;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 22s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(34px);transition:.8s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+.floaty{animation:floaty 5s ease-in-out infinite}@keyframes blob{0%,100%{border-radius:60% 40% 55% 45%}50%{border-radius:40% 60% 45% 55%}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.4rem;transition:.3s;transform-style:preserve-3d;will-change:transform}
+.card:hover{box-shadow:0 24px 45px -18px rgba(0,0,0,.35)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+section{padding:4.5rem 0}h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.05;letter-spacing:-.02em}h2{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin-bottom:.6rem}
+.sub{opacity:.82;max-width:640px}.price{font-size:1.35rem;font-weight:900;color:var(--acc2,var(--acc))}
+label{font-weight:700;display:block;margin:.8rem 0 .3rem}input,select,textarea{width:100%;padding:.9rem 1rem;border:2px solid var(--line);border-radius:14px;font:inherit;background:var(--card);color:var(--ink);min-height:52px}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--acc);outline-offset:1px}
+input[type=range]{padding:0;accent-color:var(--acc)}
+.slip{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:1.5rem;position:sticky;top:90px}
+.slip .row{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px dashed rgba(127,127,127,.5)}
+.bookgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:1.5rem;align-items:start}
+.fbtn{padding:.65rem 1.15rem;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;cursor:pointer;min-height:48px;transition:.2s}
+.fbtn.on,.fbtn:hover{background:var(--acc);color:var(--onacc,#fff);border-color:var(--acc)}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.navin{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 0}.logo{font-weight:900;font-size:1.15rem}
+footer{padding:2.5rem 0;border-top:1px solid var(--line);opacity:.9}
+.sample{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+@media(max-width:760px){.bookgrid{grid-template-columns:1fr}.slip{position:static}section{padding:3rem 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+.hero{background:repeating-linear-gradient(45deg,#111 0 26px,#facc15 26px 52px);padding:2.2rem 0}.heroIn{background:#f7f5f0;border:4px solid #111;padding:2.5rem;box-shadow:12px 12px 0 #111}.crane{font-size:5rem;display:inline-block;animation:swing 4s ease-in-out infinite alternate;transform-origin:top center}@keyframes swing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}h1,h2{text-transform:uppercase}</style></head><body id="top"><nav><div class="wrap navin"><a class="logo" href="#top">🏗️ MAZBOOT</a><div style="display:flex;gap:1.1rem;flex-wrap:wrap;font-weight:700"><a href="#est">Kharcha Estimator</a><a href="#services">Services</a><a href="#book">Site Visit</a></div><a class="btn" style="padding:.6rem 1.1rem;min-height:48px" href="#book">Book Karein</a></div></nav><header class="hero"><div class="wrap"><div class="heroIn">
+<span class="chip">⚠️ Sample rates — site visit par final</span>
+<h1>Ghar mazboot,<br>hisaab saaf.</h1>
+<p class="sub">Per sq ft rate se kharcha khud lagayein, phir site visit book karein. Material aur mazdoori ki tafseel likh kar di jati hai.</p>
+<div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1rem">
+<a class="btn" href="#est">Kharcha lagayein ↓</a><span class="crane">🏗️</span></div></div></div></header><div class="marquee" aria-hidden="true"><div>Grey Structure &nbsp;✦&nbsp; Finishing &nbsp;✦&nbsp; Renovation &nbsp;✦&nbsp; Boundary Wall &nbsp;✦&nbsp; Site Visit &nbsp;✦&nbsp; Grey Structure &nbsp;✦&nbsp; Finishing &nbsp;✦&nbsp; Renovation &nbsp;✦&nbsp; Boundary Wall &nbsp;✦&nbsp; Site Visit &nbsp;✦&nbsp; </div></div><section id="est"><div class="wrap"><h2>🧮 Ghar ka kharcha estimator</h2>
+<div class="bookgrid" style="margin-top:1.2rem"><div class="card">
+<label>Covered area: <b id="aN">1800</b> sq ft</label><input type="range" id="area" min="400" max="10000" step="50" value="1800">
+<label>Quality / qisam</label><select id="qual">
+<option value="2800">Grey structure — Rs 2,800/sq ft (Sample)</option>
+<option value="5200" selected>Mukammal finishing sath — Rs 5,200/sq ft (Sample)</option>
+<option value="7000">Premium finishing — Rs 7,000/sq ft (Sample)</option></select>
+<label>Manzilein</label><select id="floors"><option value="1">1 manzil</option><option value="1.9">2 manzilein</option><option value="2.8">3 manzilein</option></select></div>
+<div class="card" style="text-align:center;background:#111;color:#facc15"><p class="sample">Andaza kul kharcha (Sample)</p>
+<p id="estOut" style="font-size:2.3rem;font-weight:900">Rs 0</p><p id="estNote" style="color:#fff"></p>
+<button class="btn" style="background:#facc15;color:#111" onclick="applyEst()">Ye andaza slip mein lagayein</button></div></div></div></section>
+<section id="services"><div class="wrap"><h2>Services</h2><div class="grid" style="margin-top:1.2rem"><article class="card reveal" data-tilt ><div style="font-size:2.2rem">🧱</div>
+<h3>Grey structure (per sq ft)</h3><p style="opacity:.82">Neenv, deewarein, chhat — mazboot bunyad.</p>
+<p class="price" style="margin:.6rem 0">Rs 2,800 <span class="sample">Sample</span></p>
+<button class="btn" onclick="pickService(0)">Book karein</button></article><article class="card reveal" data-tilt ><div style="font-size:2.2rem">🏠</div>
+<h3>Mukammal ghar finishing sath (per sq ft)</h3><p style="opacity:.82">Grey + finishing, bijli, paani, rang — chabi hawalay.</p>
+<p class="price" style="margin:.6rem 0">Rs 5,200 <span class="sample">Sample</span></p>
+<button class="btn" onclick="pickService(1)">Book karein</button></article><article class="card reveal" data-tilt ><div style="font-size:2.2rem">🔨</div>
+<h3>Renovation / marammat visit</h3><p style="opacity:.82">Purane ghar ki marammat ka andaza visit par.</p>
+<p class="price" style="margin:.6rem 0">Rs 5,000 <span class="sample">Sample</span></p>
+<button class="btn" onclick="pickService(2)">Book karein</button></article><article class="card reveal" data-tilt ><div style="font-size:2.2rem">🧱</div>
+<h3>Boundary wall (per running ft)</h3><p style="opacity:.82">Plot ki chaar deewari, gate sath option.</p>
+<p class="price" style="margin:.6rem 0">Rs 3,500 <span class="sample">Sample</span></p>
+<button class="btn" onclick="pickService(3)">Book karein</button></article></div></div></section><section id="book"><div class="wrap"><span class="chip">WhatsApp par confirm</span><h2>Site Visit Booking</h2>
+<p class="sub">Form bharein — live slip sath sath banti jayegi. Submit par poori tafseel WhatsApp <b>0305 8545286</b> par chali jayegi. Payment: JazzCash / Easypaisa / Cash (jahan suit kare).</p>
+<div class="bookgrid" style="margin-top:1.6rem"><form id="bform" class="card">
+<label>Aapka naam</label><input id="fname" required placeholder="Masalan: Ahmed Khan" autocomplete="name">
+<label>Mobile number</label><input id="fphone" required inputmode="tel" placeholder="03xx xxxxxxx" autocomplete="tel">
+<label>Service chunein</label><select id="fservice"></select>
+<label>Tareekh</label><input id="fdate" type="date">
+<label>Payment tareeqa</label><select id="fpay"><option>Cash</option><option>JazzCash</option><option>Easypaisa</option></select>
+<label>Note (optional)</label><textarea id="fnote" rows="3" placeholder="Koi khaas baat likhein"></textarea>
+<button class="btn" type="submit" style="margin-top:1.2rem;width:100%;justify-content:center">WhatsApp par bhejein →</button>
+<p class="sample" style="margin-top:.7rem">Qeematein Sample hain — asal qeemat dukaan/office se confirm hogi.</p></form>
+<aside class="slip" aria-live="polite"><h3 style="margin-bottom:.6rem">🧾 Live Slip</h3>
+<div class="row"><span>Business</span><b id="sBiz"></b></div>
+<div class="row"><span>Naam</span><b id="sName">—</b></div>
+<div class="row"><span>Chuna gaya</span><b id="sSvc">—</b></div>
+<div class="row"><span>Tafseel</span><b id="sDetail">—</b></div>
+<div class="row"><span>Tareekh</span><b id="sDate">—</b></div>
+<div class="row"><span>Payment</span><b id="sPay">Cash</b></div>
+<div class="row" style="font-size:1.2rem;border:0"><span>Andaza Total</span><b id="sTotal">Rs 0</b></div>
+<p style="opacity:.75;font-size:.85rem">Sample qeematein — final confirm WhatsApp par hoga.</p></aside></div></div></section><footer><div class="wrap"><b>Mazboot Construction</b> — Ghar, renovation, boundary wall<br>WhatsApp: 0305 8545286 · Payment: JazzCash / Easypaisa / Cash<br><span class="sample">Sample website — qeematein aur tafseel asal business se confirm karein.</span></div></footer><script>
+/* ===== CLIENT SETTINGS / CONFIG — sirf yahan se badlein: business naam, WhatsApp, services/qeematein ===== */
+const CONFIG={
+ "business": "Mazboot Construction",
+ "whatsapp": "923058545286",
+ "display": "0305 8545286",
+ "services": [
+  {
+   "name": "Grey structure (per sq ft)",
+   "price": 2800
+  },
+  {
+   "name": "Mukammal ghar finishing sath (per sq ft)",
+   "price": 5200
+  },
+  {
+   "name": "Renovation / marammat visit",
+   "price": 5000
+  },
+  {
+   "name": "Boundary wall (per running ft)",
+   "price": 3500
+  }
+ ]
+};
+
+const $=id=>document.getElementById(id), fmt=n=>"Rs "+Math.round(n).toLocaleString("en-PK");
+let slipTotal=0, slipDetail="";
+function setSlip(total,detail){slipTotal=total||0; if(detail!==undefined)slipDetail=detail; refresh();}
+function refresh(){const s=CONFIG.services[$("fservice").selectedIndex]||{name:"—",price:0};
+ $("sBiz").textContent=CONFIG.business; $("sName").textContent=$("fname").value||"—";
+ $("sSvc").textContent=s.name; $("sDetail").textContent=slipDetail||"—";
+ $("sDate").textContent=$("fdate").value||"—"; $("sPay").textContent=$("fpay").value;
+ $("sTotal").textContent=fmt(slipTotal||s.price||0);}
+function pickService(i,detail,total){$("fservice").selectedIndex=i; if(detail!==undefined)slipDetail=detail; if(total!==undefined)slipTotal=total; refresh();
+ document.getElementById("book").scrollIntoView({behavior:"smooth"});}
+document.addEventListener("DOMContentLoaded",()=>{
+ $("fservice").innerHTML=CONFIG.services.map(s=>`<option>${s.name} — ${fmt(s.price)} (Sample)</option>`).join("");
+ ["fname","fphone","fservice","fdate","fpay","fnote"].forEach(id=>$(id).addEventListener("input",()=>{if(id==="fservice"){slipTotal=0;slipDetail="";}refresh();}));
+ refresh(); if(window.onReady)onReady();
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.12});
+ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  document.querySelectorAll("[data-tilt]").forEach(el=>{
+   el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    el.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`;});
+   el.addEventListener("pointerleave",()=>el.style.transform="");});
+  addEventListener("scroll",()=>{document.querySelectorAll("[data-par]").forEach(el=>{el.style.transform=`translateY(${scrollY*parseFloat(el.dataset.par)}px)`;});},{passive:true});
+ }
+ $("bform").addEventListener("submit",e=>{e.preventDefault();const s=CONFIG.services[$("fservice").selectedIndex];
+  const lines=[`Assalam o Alaikum! ${CONFIG.business} — nayi booking/order`,`Naam: ${$("fname").value}`,`Mobile: ${$("fphone").value}`,
+   `Chuna gaya: ${s.name}`, slipDetail?`Tafseel: ${slipDetail}`:"", `Tareekh: ${$("fdate").value||"-"}`,
+   `Payment: ${$("fpay").value}`, `Andaza total (Sample): ${fmt(slipTotal||s.price)}`, $("fnote").value?`Note: ${$("fnote").value}`:""].filter(Boolean);
+  open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`,"_blank");});
+});
+function filterCards(attr,val){document.querySelectorAll(`[data-${attr}]`).forEach(c=>{c.style.display=(val==="all"||c.dataset[attr].split(" ").includes(val))?"":"none";});}
+function markOn(btn){btn.parentElement.querySelectorAll(".fbtn").forEach(b=>b.classList.remove("on"));btn.classList.add("on");}
+
+
+function calcEst(){const a=+$("area").value,q=+$("qual").value,f=+$("floors").value;
+ $("aN").textContent=a.toLocaleString();
+ const total=a*q*f;
+ $("estOut").textContent=fmt(total);
+ $("estNote").textContent=`${a.toLocaleString()} sq ft × ${fmt(q)}`+(f>1?` × ${f} (manzilein)`:"");
+ return{total,detail:`Estimator: ${a} sq ft, ${fmt(q)}/sq ft, factor ${f}`};}
+function applyEst(){const r=calcEst();setSlip(r.total,r.detail);document.getElementById("book").scrollIntoView({behavior:"smooth"});}
+function onReady(){["area","qual","floors"].forEach(id=>$(id).addEventListener("input",calcEst));calcEst();}
+
+</script></body></html>
